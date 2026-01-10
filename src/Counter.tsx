@@ -1,16 +1,16 @@
-import { useContext } from 'react';
-import { CountContext } from './App';
+import type { ReactNode } from "react";
+import { useCount } from "./contexts/CountContext";
+import { useTheme } from "./contexts/ThemeContext";
 
-export interface CounterProps {
-  onPlusClick: VoidFunction;
-  onMinusClick: VoidFunction;
-}
-export const Counter = ({ onPlusClick, onMinusClick }: CounterProps) => {
-  const count = useContext(CountContext);
+export const Counter = () => {
+  const { count, onPlusClick, onMinusClick } = useCount();
+  const { theme } = useTheme();
+
   return <div>
     <button onClick={onMinusClick}>-</button>
-    <span>{count}</span>
+    <span style={{ color: theme === "light" ? "black" : "white" }}>{count}</span>
     <button onClick={onPlusClick}>+</button>
   </div>;
 };
+
 
